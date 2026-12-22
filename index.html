@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ShiftHour - Work Hour Tracker</title>
+  <meta name="description" content="Privacy Policy for ShiftHour - Work Hour Tracker by Parth Ahir. Offline-first work hour and earnings tracking." />
+  <style>
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --surface: #F5F8FF;
+      --surface-container: #FFFFFF;
+      --surface-low: #F0F5FF;
+      --text: #10152F;
+      --text-secondary: #33415C;
+      --text-muted: #53617B;
+      --outline: #DAE2FF;
+      --outline-variant: #E6ECF8;
+      --primary: #0865F5;
+      --primary-hover: #0456E8;
+      --primary-container: #EAF3FF;
+      --on-primary-container: #002B74;
+      --success: #16C653;
+      --success-bg: #E8F9EE;
+      --success-text: #0B702E;
+      --topbar-bg: rgba(255, 255, 255, 0.88);
+      --shadow-card: 0 10px 32px rgba(16, 21, 47, 0.05);
+      --shadow-sm: 0 1px 3px rgba(16, 21, 47, 0.04);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --surface: #0B0F1E;
+      --surface-container: #131930;
+      --surface-low: #1A223F;
+      --text: #F0F4FF;
+      --text-secondary: #CBD5E1;
+      --text-muted: #9AA8C7;
+      --outline: #2A3556;
+      --outline-variant: #1F2845;
+      --primary: #5C8CFF;
+      --primary-hover: #7AA2FF;
+      --primary-container: #0040A2;
+      --on-primary-container: #DAE2FF;
+      --success: #16C653;
+      --success-bg: #0D3321;
+      --success-text: #4ADE80;
+      --topbar-bg: rgba(19, 25, 48, 0.88);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--surface);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header / Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .app-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(8, 101, 245, 0.28);
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 750;
+      font-size: 1rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-low);
+      border: 1px solid var(--outline);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Workspace Grid */
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Sidebar Navigation Tabs */
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: 16px;
+      padding: 16px 10px;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
+
+    .sidebar-label {
+      padding: 2px 12px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.35;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-low);
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .nav-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-tab.active .nav-idx {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Main Content Card */
+    .content-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: 20px;
+      padding: 40px 44px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: 24px;
+    }
+
+    .hero-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(8, 101, 245, 0.25);
+    }
+
+    .hero-block h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hero-meta {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* At-a-Glance Strip */
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .glance-item {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .glance-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .glance-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .glance-val.ok {
+      color: var(--success-text);
+    }
+
+    /* Sections */
+    .policy-section {
+      scroll-margin-top: 90px;
+      margin-bottom: 32px;
+    }
+
+    .policy-section:last-of-type {
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 13px;
+      color: var(--text-secondary);
+    }
+
+    ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--surface-low);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Permissions Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      margin: 14px 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background: var(--surface-low);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Regional Compliance Tabs */
+    .region-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 14px;
+    }
+
+    .region-btn {
+      appearance: none;
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .region-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .region-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .region-panel {
+      display: none;
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .region-panel.active {
+      display: block;
+    }
+
+    .region-panel h3 {
+      margin-top: 0;
+    }
+
+    .region-panel ul:last-child,
+    .region-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Contact Box */
+    .contact-card {
+      background: var(--surface-low);
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .contact-info div {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-info strong {
+      color: var(--text);
+    }
+
+    .copy-btn {
+      appearance: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        padding: 18px 16px 56px;
+        gap: 16px;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+        padding: 10px;
+        border-radius: 14px;
+      }
+
+      .sidebar-label {
+        display: none;
+      }
+
+      .nav-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+
+      .nav-tab {
+        white-space: nowrap;
+        padding: 7px 11px;
+      }
+
+      .content-card {
+        padding: 26px 20px;
+        border-radius: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .btn-outline {
+        display: none;
+      }
+
+      .hero-block {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .hero-block h1 {
+        font-size: 1.5rem;
+      }
+
+      .glance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .sidebar,
+      .copy-btn {
+        display: none !important;
+      }
+      .page-shell {
+        display: block;
+        padding: 0;
+      }
+      .content-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .region-tabs {
+        display: none;
+      }
+      .region-panel {
+        display: block !important;
+        margin-bottom: 10px;
+      }
+      body {
+        background: #FFFFFF;
+        color: #10152F;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable SVG Logo Definition matching ShiftHour App Icon -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="shLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1A84FF" />
+        <stop offset="50%" stop-color="#0865F5" />
+        <stop offset="100%" stop-color="#0456E8" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="app-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ShiftHour Logo">
+          <rect width="100" height="100" rx="24" fill="url(#shLogoGrad)" />
+          <!-- Clock Arc -->
+          <path d="M 50 20 A 28 28 0 1 0 54 75.7" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M 54 20.3 A 28 28 0 0 1 76 42" fill="none" stroke="#6CE5FF" stroke-width="7.5" stroke-linecap="round" />
+          <!-- Clock Hands -->
+          <path d="M 50 32 L 50 48 L 38 56" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Calendar Badge -->
+          <rect x="55" y="51" width="26" height="24" rx="6" fill="#FFFFFF" />
+          <rect x="59" y="58" width="18" height="13" rx="3" fill="#0865F5" />
+          <rect x="62" y="61" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="69.5" y="61" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="62" y="66" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="69.5" y="66" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="61.5" y="47.5" width="3.5" height="7" rx="1.75" fill="#FFFFFF" />
+          <rect x="71" y="47.5" width="3.5" height="7" rx="1.75" fill="#FFFFFF" />
+        </svg>
+        <div class="brand-text">
+          <div class="brand-name">ShiftHour - Work Hour Tracker</div>
+          <div class="brand-sub">Privacy Policy &middot; Developer: Parth Ahir</div>
+        </div>
+      </a>
+
+      <div class="topbar-controls">
+        <button class="btn-outline" type="button" onclick="window.print()">Print / PDF</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <!-- Left Sidebar Section Tabs -->
+    <aside class="sidebar" aria-label="Privacy Policy Sections">
+      <div class="sidebar-label">Sections</div>
+      <ul class="nav-tabs" id="navTabs">
+        <li><a class="nav-tab active" href="#overview"><span class="nav-idx">1</span>Scope &amp; Overview</a></li>
+        <li><a class="nav-tab" href="#local-data"><span class="nav-idx">2</span>Data Stored Locally</a></li>
+        <li><a class="nav-tab" href="#not-collected"><span class="nav-idx">3</span>What We Don't Collect</a></li>
+        <li><a class="nav-tab" href="#how-used"><span class="nav-idx">4</span>How Data Is Used</a></li>
+        <li><a class="nav-tab" href="#permissions"><span class="nav-idx">5</span>App Permissions</a></li>
+        <li><a class="nav-tab" href="#security"><span class="nav-idx">6</span>Storage &amp; Security</a></li>
+        <li><a class="nav-tab" href="#exports"><span class="nav-idx">7</span>Exports &amp; Sharing</a></li>
+        <li><a class="nav-tab" href="#no-tracking"><span class="nav-idx">8</span>Advertising Partners</a></li>
+        <li><a class="nav-tab" href="#children"><span class="nav-idx">9</span>Children's Privacy</a></li>
+        <li><a class="nav-tab" href="#transfers"><span class="nav-idx">10</span>Global Transfers</a></li>
+        <li><a class="nav-tab" href="#rights"><span class="nav-idx">11</span>Regional Privacy Rights</a></li>
+        <li><a class="nav-tab" href="#deletion"><span class="nav-idx">12</span>Data Deletion</a></li>
+        <li><a class="nav-tab" href="#updates"><span class="nav-idx">13</span>Policy Updates</a></li>
+        <li><a class="nav-tab" href="#contact"><span class="nav-idx">14</span>Contact &amp; Grievance</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Policy Content -->
+    <main class="content-card">
+      <div class="hero-block">
+        <svg class="hero-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ShiftHour - Work Hour Tracker">
+          <rect width="100" height="100" rx="24" fill="url(#shLogoGrad)" />
+          <path d="M 50 20 A 28 28 0 1 0 54 75.7" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M 54 20.3 A 28 28 0 0 1 76 42" fill="none" stroke="#6CE5FF" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M 50 32 L 50 48 L 38 56" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="55" y="51" width="26" height="24" rx="6" fill="#FFFFFF" />
+          <rect x="59" y="58" width="18" height="13" rx="3" fill="#0865F5" />
+          <rect x="62" y="61" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="69.5" y="61" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="62" y="66" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="69.5" y="66" width="4.5" height="3.5" rx="1" fill="#8CD3FF" />
+          <rect x="61.5" y="47.5" width="3.5" height="7" rx="1.75" fill="#FFFFFF" />
+          <rect x="71" y="47.5" width="3.5" height="7" rx="1.75" fill="#FFFFFF" />
+        </svg>
+        <div>
+          <h1>ShiftHour - Work Hour Tracker</h1>
+          <p class="hero-meta">
+            <strong>Developer:</strong> Parth Ahir &middot;
+            <strong>Effective Date:</strong> December 23, 2026 &middot;
+            <strong>Contact:</strong> <a href="mailto:parthladumor777@gmail.com">parthladumor777@gmail.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="glance-grid">
+        <div class="glance-item">
+          <div class="glance-kicker">Data Storage</div>
+          <div class="glance-val ok">100% On-Device</div>
+        </div>
+        <div class="glance-item">
+          <div class="glance-kicker">Account Required</div>
+          <div class="glance-val">No Login Needed</div>
+        </div>
+        <div class="glance-item">
+          <div class="glance-kicker">Work &amp; Shift Logs</div>
+          <div class="glance-val ok">Never Sold or Shared</div>
+        </div>
+      </div>
+
+      <section class="policy-section" id="overview">
+        <h2>1. Scope &amp; Worldwide Overview</h2>
+        <p>
+          This Privacy Policy describes how <strong>Parth Ahir</strong> ("we", "us", or "our") handles information in connection with the mobile application <strong>ShiftHour - Work Hour Tracker</strong> (the "App").
+        </p>
+        <p>
+          ShiftHour is designed as an offline-first time and earnings tracker. Your work logs, projects, hourly rates, and preferences remain on your own device and are never uploaded to servers controlled by us. This policy applies to all users worldwide across every country and territory where the App is available on Google Play Store.
+        </p>
+      </section>
+
+      <section class="policy-section" id="local-data">
+        <h2>2. Information You Enter &amp; Store Locally</h2>
+        <p>
+          Everything you record inside ShiftHour is stored strictly in local device storage (on-device SQLite database and local preference storage):
+        </p>
+        <ul>
+          <li><strong>App Preferences &amp; Optional Name:</strong> An optional display name (if you choose to enter one), selected language, light/dark appearance, currency, default hourly rate, daily/weekly hour targets, overtime rules, tax percentage, haptic preference, and reminder schedules.</li>
+          <li><strong>Projects &amp; Jobs:</strong> Project titles, descriptions, icons, color tags, hourly rates, currency settings, and active or archived status.</li>
+          <li><strong>Work Sessions:</strong> Shift start and end timestamps, pause durations, active timer states, timezone identifiers, holiday flags, earnings adjustments, and session notes.</li>
+          <li><strong>Break Logs:</strong> Break start/end timestamps, labels, and whether a break is paid or unpaid.</li>
+          <li><strong>Local Notification Log:</strong> In-app records of shift, break, and earnings reminders generated locally on your device.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="not-collected">
+        <h2>3. Information We Do Not Collect</h2>
+        <p>ShiftHour itself does not collect, access, or transmit to developer-operated servers any of the following:</p>
+        <ul>
+          <li>Account credentials, passwords, phone numbers, or user profiles.</li>
+          <li>Precise GPS location data.</li>
+          <li>Contacts, SMS, call logs, camera, photos, or microphone audio.</li>
+          <li>Payment card, banking, or tax identification numbers.</li>
+        </ul>
+        <p>
+          If advertising is enabled in a version of the App, third-party ad partners (such as Google AdMob and Meta Audience Network) may independently process device advertising identifiers and technical signals as described in <a href="#no-tracking">Section 8</a>. If you email us directly for support, we receive your email address and message solely to reply to you.
+        </p>
+      </section>
+
+      <section class="policy-section" id="how-used">
+        <h2>4. How Your Data Is Used</h2>
+        <p>Data stored locally on your device is used exclusively to run the features you interact with:</p>
+        <ul>
+          <li>Running live shift timers, pauses, and paid/unpaid break tracking.</li>
+          <li>Computing net hours worked, overtime, holiday/weekend multipliers, tax estimates, and earnings totals.</li>
+          <li>Rendering your local charts, timesheets, and summary reports.</li>
+          <li>Delivering local notifications for active timers and shift/break reminders.</li>
+          <li>Generating report exports (CSV, XLSX, PDF, JSON) and backup files when you request them.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="permissions">
+        <h2>5. Device Permissions Explained</h2>
+        <p>The App requests or declares only the Android permissions needed for reliable shift timing and reminders:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Why It Is Used</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>POST_NOTIFICATIONS</code></td>
+                <td>Shows the active shift timer status and scheduled shift or break reminders. Can be turned off anytime in App Settings or Android Settings.</td>
+              </tr>
+              <tr>
+                <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_DATA_SYNC</code></td>
+                <td>Keeps your active shift timer notification and elapsed chronometer accurate while the App runs in the background.</td>
+              </tr>
+              <tr>
+                <td><code>VIBRATE</code></td>
+                <td>Enables optional haptic feedback and notification vibration.</td>
+              </tr>
+              <tr>
+                <td><code>RECEIVE_BOOT_COMPLETED</code> &amp; <code>WAKE_LOCK</code></td>
+                <td>Restores your scheduled local shift and break reminders after your device reboots.</td>
+              </tr>
+              <tr>
+                <td><code>INTERNET</code></td>
+                <td>Standard permission included by the mobile framework; ShiftHour does not transmit your work logs or personal data to external developer servers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="policy-section" id="security">
+        <h2>6. Data Storage, Security &amp; Retention</h2>
+        <ul>
+          <li><strong>Private App Sandbox:</strong> Your database and preferences reside inside your device's private app storage. Automatic OS cloud backup is disabled (<code>allowBackup="false"</code>) so your local database is not backed up automatically without your action.</li>
+          <li><strong>Device Protection:</strong> Because data stays on your device, keeping your phone locked with a PIN, password, or biometrics helps protect your records.</li>
+          <li><strong>Retention:</strong> Your data stays on your device until you edit or delete records in the App, clear App storage, or uninstall the App.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="exports">
+        <h2>7. Exports, Backups &amp; Third-Party Sharing</h2>
+        <p>
+          We never sell, rent, or trade your data. When you manually export a report (CSV, XLSX, PDF, JSON) or create a JSON backup and share it through your device's share sheet (such as email, messaging, or cloud storage), the destination app or service you choose handles that file under its own privacy policy.
+        </p>
+        <p>
+          Because we do not store your work data on our servers, we have no copy of your timesheets. For direct support emails sent to us, we only disclose correspondence if strictly required by applicable law or valid legal process.
+        </p>
+      </section>
+
+      <section class="policy-section" id="no-tracking">
+        <h2>8. Advertising &amp; Third-Party Ad Partners</h2>
+        <p>
+          Depending on the version of <strong>ShiftHour - Work Hour Tracker</strong> you use, the App may display advertisements powered by third-party advertising networks—specifically <strong>Google AdMob</strong> (Google LLC) and <strong>Meta Audience Network</strong> (Meta Platforms, Inc.). Your personal work sessions, project names, hourly rates, notes, and earnings stored locally in ShiftHour are <strong>never</strong> shared with advertising partners.
+        </p>
+        <h3>Data Processed by Ad Partners (When Ads Are Enabled)</h3>
+        <ul>
+          <li><strong>Device &amp; Ad Identifiers:</strong> Android Advertising ID (AAID) or similar resettable device identifiers.</li>
+          <li><strong>Technical &amp; Network Data:</strong> IP address (used for fraud prevention and approximate region/country-level ad delivery), device model, OS version, language, and screen size.</li>
+          <li><strong>Ad Interaction Data:</strong> Ad impressions, clicks, and basic diagnostic/performance metrics.</li>
+        </ul>
+        <h3>Partner Privacy Policies</h3>
+        <ul>
+          <li><strong>Google AdMob:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a> &amp; <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses ads</a></li>
+          <li><strong>Meta Audience Network:</strong> <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/privacy/policy/</a></li>
+        </ul>
+        <h3>Your Ad Choices &amp; Opt-Out</h3>
+        <ul>
+          <li><strong>EEA, UK &amp; Switzerland:</strong> Where required, you will be asked for consent before personalized ads are shown, and you may withdraw consent or choose non-personalized ads at any time.</li>
+          <li><strong>Android Device Controls:</strong> You can reset or delete your Android Advertising ID and opt out of ad personalization in <em>Android Settings &rarr; Privacy &rarr; Ads</em> (or <em>Google &rarr; Ads</em>).</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="children">
+        <h2>9. Children's Privacy</h2>
+        <p>
+          ShiftHour is a work-hour and earnings tracking tool intended for working individuals and professionals. It is not directed to children under 13 (or the applicable age of digital consent in your jurisdiction, such as 13–16 in the EEA/UK or under 18 where required by local law). We do not knowingly collect personal data from children. If a child has contacted us via email, please notify us at <a href="mailto:parthladumor777@gmail.com">parthladumor777@gmail.com</a> so we can delete the message immediately.
+        </p>
+      </section>
+
+      <section class="policy-section" id="transfers">
+        <h2>10. International Data Transfers</h2>
+        <p>
+          Your App data stays on your device and is not transferred internationally by us. If you email us for support, your email correspondence is processed by our email provider under standard security and privacy safeguards.
+        </p>
+      </section>
+
+      <section class="policy-section" id="rights">
+        <h2>11. Worldwide &amp; Regional Privacy Rights</h2>
+        <p>
+          Select a region below to view how ShiftHour complies with local privacy laws worldwide:
+        </p>
+
+        <div class="region-tabs" role="tablist" aria-label="Regional Privacy Laws">
+          <button class="region-btn active" type="button" data-region="eea">EEA, UK &amp; Switzerland</button>
+          <button class="region-btn" type="button" data-region="us">United States</button>
+          <button class="region-btn" type="button" data-region="india">India (DPDP)</button>
+          <button class="region-btn" type="button" data-region="brazil">Brazil (LGPD)</button>
+          <button class="region-btn" type="button" data-region="canada">Canada (PIPEDA)</button>
+          <button class="region-btn" type="button" data-region="apac">Australia, NZ &amp; Global</button>
+        </div>
+
+        <div class="region-panel active" id="region-eea">
+          <h3>EEA, United Kingdom &amp; Switzerland (GDPR / UK GDPR / FADP)</h3>
+          <ul>
+            <li><strong>Controller:</strong> Parth Ahir (<a href="mailto:parthladumor777@gmail.com">parthladumor777@gmail.com</a>).</li>
+            <li><strong>Legal Bases:</strong> Processing on-device to deliver app features you request (Art. 6(1)(b)), optional consent for notifications (Art. 6(1)(a)), and legitimate interest in answering support emails (Art. 6(1)(f)).</li>
+            <li><strong>Your Rights:</strong> Access, rectification, erasure, restriction, data portability (via in-app JSON/CSV/XLSX/PDF export), objection, consent withdrawal, and the right to complain to your local Data Protection Authority or the UK ICO.</li>
+          </ul>
+        </div>
+
+        <div class="region-panel" id="region-us">
+          <h3>United States (CCPA/CPRA &amp; State Privacy Laws)</h3>
+          <p>Applies to California (CCPA/CPRA), Virginia (VCDPA), Colorado (CPA), Connecticut (CTDPA), Utah (UCPA), Texas (TDPSA), Oregon (OCPA), Florida (FDBR), and other U.S. states:</p>
+          <ul>
+            <li><strong>No Sale of Work Data:</strong> We do not sell your personal work logs or timesheet data. Where third-party ad SDKs (Google AdMob or Meta Audience Network) are active, their processing of advertising identifiers for personalized ads may be considered "sharing" or "targeted advertising" under certain state laws.</li>
+            <li><strong>Your Rights:</strong> Right to know/access, delete, correct, opt out of targeted advertising/sharing (via our consent controls or your Android Advertising ID settings), and non-discrimination.</li>
+          </ul>
+        </div>
+
+        <div class="region-panel" id="region-india">
+          <h3>India (Digital Personal Data Protection Act, 2023)</h3>
+          <ul>
+            <li><strong>Data Fiduciary:</strong> Parth Ahir (<a href="mailto:parthladumor777@gmail.com">parthladumor777@gmail.com</a>).</li>
+            <li><strong>Your Rights:</strong> Right to access processing details, correction and erasure of personal data, withdrawal of consent, grievance redressal, and escalation to the Data Protection Board of India.</li>
+          </ul>
+        </div>
+
+        <div class="region-panel" id="region-brazil">
+          <h3>Brazil (Lei Geral de Proteção de Dados — LGPD)</h3>
+          <ul>
+            <li>Under Article 18 of the LGPD, you have the right to confirm processing, access, correct, anonymize/block/delete data, request portability, revoke consent, and petition the ANPD.</li>
+          </ul>
+        </div>
+
+        <div class="region-panel" id="region-canada">
+          <h3>Canada (PIPEDA &amp; Provincial Laws including Quebec Law 25)</h3>
+          <ul>
+            <li>You have the right to meaningful consent, purpose transparency, access and correction of personal information, and to contact the Office of the Privacy Commissioner of Canada (OPC) or your provincial commissioner.</li>
+          </ul>
+        </div>
+
+        <div class="region-panel" id="region-apac">
+          <h3>Australia, New Zealand, Japan, South Korea, Singapore, South Africa &amp; All Other Countries</h3>
+          <ul>
+            <li><strong>Australia &amp; New Zealand:</strong> Complies with the Privacy Act 1988 (APPs) and Privacy Act 2020, with full user access/deletion and OAIC / OPC recourse.</li>
+            <li><strong>APAC, Africa &amp; Rest of World:</strong> Honors Japan APPI, South Korea PIPA, Singapore PDPA, South Africa POPIA, and universal data minimization, local control, and non-disclosure standards globally.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="policy-section" id="deletion">
+        <h2>12. Data Deletion &amp; Control</h2>
+        <ul>
+          <li><strong>Inside the App:</strong> Edit or delete any project, shift, break, or notification directly in ShiftHour.</li>
+          <li><strong>Erase Everything:</strong> Clear the App's data in your device's system settings or uninstall <strong>ShiftHour - Work Hour Tracker</strong> to permanently remove all local data.</li>
+          <li><strong>Email Records:</strong> Email <a href="mailto:parthladumor777@gmail.com">parthladumor777@gmail.com</a> anytime to request deletion of any support correspondence.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="updates">
+        <h2>13. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy when we add new features or when legal requirements change. Updates will appear on this page with an updated Effective Date at the top.
+        </p>
+      </section>
+
+      <section class="policy-section" id="contact">
+        <h2>14. Contact &amp; Grievance Officer</h2>
+        <p>
+          For any privacy questions, data requests, or grievances regarding <strong>ShiftHour - Work Hour Tracker</strong>, please reach out directly. We aim to respond within 30 days (or sooner where required by law).
+        </p>
+        <div class="contact-card">
+          <div class="contact-info">
+            <div><strong>Developer:</strong> Parth Ahir</div>
+            <div><strong>App:</strong> ShiftHour - Work Hour Tracker</div>
+            <div><strong>Email:</strong> <a href="mailto:parthladumor777@gmail.com">parthladumor777@gmail.com</a></div>
+          </div>
+          <button class="copy-btn" id="copyEmailBtn" type="button">Copy Email</button>
+        </div>
+      </section>
+
+      <footer>
+        <span>&copy; 2026 Parth Ahir. All rights reserved.</span>
+        <span>ShiftHour - Work Hour Tracker</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Light / Dark Mode Toggle matching ShiftHour LightThemeColors & DarkThemeColors
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const iconSun = document.getElementById('themeIconSun');
+      const iconMoon = document.getElementById('themeIconMoon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        iconSun.style.display = isDark ? 'block' : 'none';
+        iconMoon.style.display = isDark ? 'none' : 'block';
+        themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        try {
+          localStorage.setItem('shifthour_policy_theme', theme);
+        } catch (e) {}
+      }
+
+      let savedTheme = 'light';
+      try {
+        const stored = localStorage.getItem('shifthour_policy_theme');
+        if (stored === 'dark' || stored === 'light') savedTheme = stored;
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      toggleBtn.addEventListener('click', function () {
+        const current = root.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // 2. Left Sidebar Scroll-Spy & Click Highlighting
+      const navLinks = Array.from(document.querySelectorAll('.nav-tab'));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      function setActiveNav(id) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+          setActiveNav(link.getAttribute('href').slice(1));
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          entries => {
+            const visible = entries
+              .filter(e => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setActiveNav(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0.01 }
+        );
+        sections.forEach(sec => observer.observe(sec));
+      }
+
+      // 3. Interactive Regional Privacy Tabs
+      const regionBtns = Array.from(document.querySelectorAll('.region-btn'));
+      const regionPanels = Array.from(document.querySelectorAll('.region-panel'));
+
+      regionBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-region');
+          regionBtns.forEach(b => b.classList.toggle('active', b === btn));
+          regionPanels.forEach(p => p.classList.toggle('active', p.id === 'region-' + target));
+        });
+      });
+
+      // 4. Copy Email Button
+      const copyBtn = document.getElementById('copyEmailBtn');
+      copyBtn.addEventListener('click', function () {
+        const email = 'parthladumor777@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2000);
+          });
+        } else {
+          window.location.href = 'mailto:' + email;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
